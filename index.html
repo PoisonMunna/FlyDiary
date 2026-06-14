@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dear Diary ✈️</title>
+
+  <!-- GSAP for buttery-smooth, organic animation -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-theme="parchment">
+
+  <!-- ============ THEME SWITCHER ============ -->
+  <div class="theme-switcher">
+    <label for="theme-select" class="theme-label">🎨 Theme</label>
+    <select id="theme-select">
+      <option value="parchment">Classic Parchment</option>
+      <option value="cyberpunk">Cyberpunk Neon</option>
+      <option value="midnight">Midnight Blue</option>
+      <option value="forest">Forest Moss</option>
+      <option value="sunset">Pastel Sunset</option>
+      <option value="lavender">Lavender Dream</option>
+      <option value="stark">Minimal Stark</option>
+      <option value="rust">Autumn Rust</option>
+      <option value="ocean">Deep Ocean</option>
+      <option value="rosequartz">Rose Quartz</option>
+    </select>
+  </div>
+
+  <!-- ============ SKY / BACKGROUND DECOR ============ -->
+  <div class="sky">
+    <div class="cloud cloud-1"></div>
+    <div class="cloud cloud-2"></div>
+    <div class="cloud cloud-3"></div>
+  </div>
+
+  <!-- ============ MAIN DIARY CARD ============ -->
+  <main class="diary-wrapper">
+    <section class="diary-card" id="diary-card">
+
+      <header class="diary-header">
+        <h1 class="diary-title">My Travel Diary</h1>
+        <p class="diary-date">June 12th — A Quiet Morning</p>
+      </header>
+
+      <!-- Airplane sits right above the diary text -->
+      <div class="airplane-zone">
+        <div class="airplane-container" id="airplane-container">
+
+          <!-- Speech bubble shown on hover -->
+          <div class="speech-bubble" id="speech-bubble">
+            Click to fly! <span class="bubble-tail"></span>
+          </div>
+
+          <!-- Stylized vector airplane -->
+          <svg id="airplane" class="airplane" viewBox="0 0 200 100" xmlns="http://www.w3.org/2000/svg">
+            <g id="plane-group">
+              <!-- Subtle trail/exhaust -->
+              <path class="plane-trail" d="M0,55 Q30,50 55,52" stroke="var(--plane-trail)" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.5"/>
+
+              <!-- Tail wing -->
+              <path class="plane-part" d="M55,50 L75,28 L85,30 L70,52 Z" fill="var(--plane-accent)"/>
+
+              <!-- Main fuselage body -->
+              <ellipse class="plane-part" cx="120" cy="50" rx="65" ry="14" fill="var(--plane-body)"/>
+
+              <!-- Cockpit window -->
+              <ellipse class="plane-part" cx="165" cy="47" rx="10" ry="7" fill="var(--plane-window)"/>
+
+              <!-- Top wing -->
+              <path class="plane-part" d="M105,40 L140,8 L150,12 L120,46 Z" fill="var(--plane-accent)"/>
+
+              <!-- Bottom wing -->
+              <path class="plane-part" d="M105,60 L140,92 L150,88 L120,54 Z" fill="var(--plane-accent-dark)"/>
+
+              <!-- Nose tip -->
+              <path class="plane-part" d="M180,42 Q195,50 180,58 Z" fill="var(--plane-nose)"/>
+
+              <!-- Propeller / nose spinner -->
+              <circle class="plane-part propeller" cx="183" cy="50" r="5" fill="var(--plane-prop)"/>
+            </g>
+          </svg>
+
+          <!-- Anchor point for the "rope" — invisible, used for math -->
+          <div class="rope-anchor" id="rope-anchor"></div>
+        </div>
+      </div>
+
+      <!-- Diary text content — letters get wrapped by JS -->
+      <article class="diary-text" id="diary-text">
+        <p>Dear Diary, today the sky looked endless and impossibly blue, like someone had stretched a silk ribbon over the whole world.</p>
+        <p>I sat by the window with a cup of warm tea and watched a tiny airplane drift lazily across the horizon, leaving the faintest trail of cloud behind it.</p>
+        <p>I wondered where it was going — perhaps somewhere with golden beaches, or quiet mountain villages, or a city humming with new stories waiting to be written.</p>
+        <p>For a moment, I closed my eyes and imagined myself on that very plane, weightless, free, chasing the wind toward somewhere wonderful.</p>
+      </article>
+
+      <footer class="diary-footer">
+        <p class="hint-text" id="hint-text">✨ Hover the plane, then click to watch it fly away with these words...</p>
+      </footer>
+
+    </section>
+  </main>
+
+  <!-- Reset button, appears after the flight animation -->
+  <button class="reset-btn" id="reset-btn" aria-label="Reset diary">↺ Bring it back</button>
+
+  <script src="script.js"></script>
+</body>
+</html>

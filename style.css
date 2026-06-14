@@ -1,0 +1,576 @@
+/* =====================================================
+   ROOT / RESET
+===================================================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  font-family: 'Georgia', 'Times New Roman', serif;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow-x: hidden;
+  position: relative;
+  background: var(--bg-color);
+  color: var(--text-color);
+  /* Smoothly animate theme changes */
+  transition: background 0.8s ease, color 0.8s ease;
+  padding: 24px;
+}
+
+/* =====================================================
+   THEME VARIABLES — 10 distinct palettes
+   Each defines: bg, paper, text, accent, plane colors
+===================================================== */
+
+/* 1. Classic Parchment (default) */
+body[data-theme="parchment"] {
+  --bg-color: #e9e1d3;
+  --bg-gradient: radial-gradient(circle at 30% 20%, #f4ecdd 0%, #e0d6c2 70%);
+  --paper-color: #fdf6e8;
+  --paper-shadow: rgba(120, 95, 60, 0.25);
+  --text-color: #4a3a2a;
+  --heading-color: #6b4f33;
+  --accent-color: #c9a876;
+  --border-color: #d8c8a8;
+  --plane-body: #f3e6cf;
+  --plane-accent: #c9a876;
+  --plane-accent-dark: #b08e5e;
+  --plane-window: #7da7c9;
+  --plane-nose: #d9b88c;
+  --plane-prop: #6b4f33;
+  --plane-trail: #d8c8a8;
+  --cloud-color: rgba(255,255,255,0.5);
+}
+
+/* 2. Cyberpunk Neon */
+body[data-theme="cyberpunk"] {
+  --bg-color: #0d0221;
+  --bg-gradient: radial-gradient(circle at 70% 20%, #1a0b3d 0%, #0d0221 70%);
+  --paper-color: #160a30;
+  --paper-shadow: rgba(255, 0, 200, 0.35);
+  --text-color: #f4f1ff;
+  --heading-color: #00f6ff;
+  --accent-color: #ff00c8;
+  --border-color: #ff00c855;
+  --plane-body: #1f1147;
+  --plane-accent: #00f6ff;
+  --plane-accent-dark: #ff00c8;
+  --plane-window: #ff00c8;
+  --plane-nose: #00f6ff;
+  --plane-prop: #f4f1ff;
+  --plane-trail: #00f6ff;
+  --cloud-color: rgba(255,0,200,0.08);
+}
+
+/* 3. Midnight Blue */
+body[data-theme="midnight"] {
+  --bg-color: #0b1224;
+  --bg-gradient: radial-gradient(circle at 30% 10%, #182645 0%, #0b1224 70%);
+  --paper-color: #16213a;
+  --paper-shadow: rgba(0, 0, 0, 0.5);
+  --text-color: #dbe4f5;
+  --heading-color: #9bb8ff;
+  --accent-color: #5a7fd6;
+  --border-color: #2c3c63;
+  --plane-body: #2c3c63;
+  --plane-accent: #9bb8ff;
+  --plane-accent-dark: #5a7fd6;
+  --plane-window: #ffe082;
+  --plane-nose: #c2d4ff;
+  --plane-prop: #dbe4f5;
+  --plane-trail: #5a7fd6;
+  --cloud-color: rgba(255,255,255,0.06);
+}
+
+/* 4. Forest Moss */
+body[data-theme="forest"] {
+  --bg-color: #1f2b1f;
+  --bg-gradient: radial-gradient(circle at 30% 20%, #2e3f2a 0%, #1f2b1f 70%);
+  --paper-color: #f0ead2;
+  --paper-shadow: rgba(20, 40, 15, 0.4);
+  --text-color: #3a4a30;
+  --heading-color: #58764a;
+  --accent-color: #87a35d;
+  --border-color: #c7cf9f;
+  --plane-body: #e7e3c5;
+  --plane-accent: #87a35d;
+  --plane-accent-dark: #58764a;
+  --plane-window: #cfe0a8;
+  --plane-nose: #a8bb7f;
+  --plane-prop: #3a4a30;
+  --plane-trail: #87a35d;
+  --cloud-color: rgba(255,255,255,0.15);
+}
+
+/* 5. Pastel Sunset */
+body[data-theme="sunset"] {
+  --bg-color: #ffd6c0;
+  --bg-gradient: radial-gradient(circle at 70% 30%, #ffe8d6 0%, #ffc4a3 60%, #ffb5b5 100%);
+  --paper-color: #fff7f0;
+  --paper-shadow: rgba(255, 140, 120, 0.3);
+  --text-color: #7a4a3a;
+  --heading-color: #e8745a;
+  --accent-color: #ffb199;
+  --border-color: #ffd9c7;
+  --plane-body: #ffe9dd;
+  --plane-accent: #ffb199;
+  --plane-accent-dark: #e8745a;
+  --plane-window: #ffe082;
+  --plane-nose: #ffcdb8;
+  --plane-prop: #7a4a3a;
+  --plane-trail: #ffb199;
+  --cloud-color: rgba(255,255,255,0.6);
+}
+
+/* 6. Lavender Dream */
+body[data-theme="lavender"] {
+  --bg-color: #e6defa;
+  --bg-gradient: radial-gradient(circle at 30% 20%, #f1e9ff 0%, #d8c8f5 70%);
+  --paper-color: #faf6ff;
+  --paper-shadow: rgba(150, 120, 200, 0.3);
+  --text-color: #5b4a72;
+  --heading-color: #8a6fc0;
+  --accent-color: #b9a3e3;
+  --border-color: #e0d3f7;
+  --plane-body: #f3ecff;
+  --plane-accent: #b9a3e3;
+  --plane-accent-dark: #8a6fc0;
+  --plane-window: #ffd6e8;
+  --plane-nose: #cdbcec;
+  --plane-prop: #5b4a72;
+  --plane-trail: #b9a3e3;
+  --cloud-color: rgba(255,255,255,0.6);
+}
+
+/* 7. Minimal Stark */
+body[data-theme="stark"] {
+  --bg-color: #f4f4f4;
+  --bg-gradient: linear-gradient(135deg, #ffffff 0%, #e8e8e8 100%);
+  --paper-color: #ffffff;
+  --paper-shadow: rgba(0, 0, 0, 0.12);
+  --text-color: #1a1a1a;
+  --heading-color: #000000;
+  --accent-color: #555555;
+  --border-color: #dddddd;
+  --plane-body: #f0f0f0;
+  --plane-accent: #1a1a1a;
+  --plane-accent-dark: #555555;
+  --plane-window: #cccccc;
+  --plane-nose: #e0e0e0;
+  --plane-prop: #1a1a1a;
+  --plane-trail: #cccccc;
+  --cloud-color: rgba(0,0,0,0.04);
+}
+
+/* 8. Autumn Rust */
+body[data-theme="rust"] {
+  --bg-color: #3a2620;
+  --bg-gradient: radial-gradient(circle at 30% 20%, #4f3329 0%, #2f1d18 70%);
+  --paper-color: #f4e6d3;
+  --paper-shadow: rgba(60, 30, 10, 0.4);
+  --text-color: #5a3322;
+  --heading-color: #b5562b;
+  --accent-color: #d88c4a;
+  --border-color: #e0c0a0;
+  --plane-body: #f0dcc4;
+  --plane-accent: #d88c4a;
+  --plane-accent-dark: #b5562b;
+  --plane-window: #f0c987;
+  --plane-nose: #e0b58c;
+  --plane-prop: #5a3322;
+  --plane-trail: #d88c4a;
+  --cloud-color: rgba(255,255,255,0.08);
+}
+
+/* 9. Deep Ocean */
+body[data-theme="ocean"] {
+  --bg-color: #042c3c;
+  --bg-gradient: radial-gradient(circle at 70% 20%, #0a4a5e 0%, #042c3c 70%);
+  --paper-color: #e6f5f5;
+  --paper-shadow: rgba(0, 30, 40, 0.45);
+  --text-color: #1f4d56;
+  --heading-color: #0d7a8a;
+  --accent-color: #4fb6c4;
+  --border-color: #bfe6e6;
+  --plane-body: #d9f0f0;
+  --plane-accent: #4fb6c4;
+  --plane-accent-dark: #0d7a8a;
+  --plane-window: #ffe082;
+  --plane-nose: #a3dbe0;
+  --plane-prop: #1f4d56;
+  --plane-trail: #4fb6c4;
+  --cloud-color: rgba(255,255,255,0.07);
+}
+
+/* 10. Rose Quartz */
+body[data-theme="rosequartz"] {
+  --bg-color: #f7dde2;
+  --bg-gradient: radial-gradient(circle at 30% 20%, #fdeef0 0%, #f3c9d4 70%);
+  --paper-color: #fff5f7;
+  --paper-shadow: rgba(200, 120, 140, 0.3);
+  --text-color: #6e3d49;
+  --heading-color: #c9657e;
+  --accent-color: #eda6b6;
+  --border-color: #f6d4dd;
+  --plane-body: #fbe7ec;
+  --plane-accent: #eda6b6;
+  --plane-accent-dark: #c9657e;
+  --plane-window: #b8e0e8;
+  --plane-nose: #f3c4cf;
+  --plane-prop: #6e3d49;
+  --plane-trail: #eda6b6;
+  --cloud-color: rgba(255,255,255,0.6);
+}
+
+/* =====================================================
+   ANIMATED BACKGROUND LAYER
+===================================================== */
+.sky {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: var(--bg-gradient);
+  transition: background 0.8s ease;
+  overflow: hidden;
+}
+
+.cloud {
+  position: absolute;
+  background: var(--cloud-color);
+  border-radius: 50%;
+  filter: blur(2px);
+  transition: background 0.8s ease;
+  animation: drift 60s linear infinite;
+}
+.cloud-1 { width: 280px; height: 90px; top: 12%; left: -20%; animation-duration: 80s; }
+.cloud-2 { width: 200px; height: 70px; top: 55%; left: -30%; animation-duration: 100s; animation-delay: -20s; }
+.cloud-3 { width: 340px; height: 110px; top: 78%; left: -25%; animation-duration: 120s; animation-delay: -50s; }
+
+@keyframes drift {
+  from { transform: translateX(0); }
+  to   { transform: translateX(140vw); }
+}
+
+/* =====================================================
+   THEME SWITCHER
+===================================================== */
+.theme-switcher {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--paper-color);
+  padding: 8px 14px;
+  border-radius: 999px;
+  box-shadow: 0 6px 20px var(--paper-shadow);
+  transition: background 0.8s ease, box-shadow 0.8s ease;
+}
+
+.theme-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--heading-color);
+  white-space: nowrap;
+  transition: color 0.8s ease;
+}
+
+#theme-select {
+  font-family: inherit;
+  font-size: 0.85rem;
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border-color);
+  background: var(--paper-color);
+  color: var(--text-color);
+  cursor: pointer;
+  outline: none;
+  transition: all 0.4s ease;
+}
+
+#theme-select:hover {
+  border-color: var(--accent-color);
+}
+
+/* =====================================================
+   DIARY CARD LAYOUT
+===================================================== */
+.diary-wrapper {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.diary-card {
+  position: relative;
+  width: 100%;
+  max-width: 640px;
+  background: var(--paper-color);
+  border-radius: 18px;
+  padding: 40px 44px 36px;
+  box-shadow:
+    0 20px 50px var(--paper-shadow),
+    0 2px 6px var(--paper-shadow);
+  border: 1px solid var(--border-color);
+  transition: background 0.8s ease, box-shadow 0.8s ease, border-color 0.8s ease;
+  /* Subtle paper texture lines */
+  background-image:
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 38px,
+      var(--border-color) 39px
+    );
+  background-size: 100% 39px;
+}
+
+.diary-header {
+  margin-bottom: 10px;
+  text-align: center;
+}
+
+.diary-title {
+  font-size: 2rem;
+  color: var(--heading-color);
+  letter-spacing: 1px;
+  transition: color 0.8s ease;
+}
+
+.diary-date {
+  font-size: 0.95rem;
+  color: var(--accent-color);
+  font-style: italic;
+  margin-top: 4px;
+  transition: color 0.8s ease;
+}
+
+/* =====================================================
+   AIRPLANE ZONE
+===================================================== */
+.airplane-zone {
+  display: flex;
+  justify-content: center;
+  margin: 18px 0 8px;
+}
+
+.airplane-container {
+  position: relative;
+  width: 160px;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.airplane {
+  width: 100%;
+  height: 100%;
+  /* Gentle idle hover/bob animation */
+  animation: idle-bob 3.2s ease-in-out infinite;
+  transform-origin: center center;
+  filter: drop-shadow(0 8px 14px var(--paper-shadow));
+  transition: filter 0.8s ease;
+}
+
+@keyframes idle-bob {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50%      { transform: translateY(-6px) rotate(-2deg); }
+}
+
+/* Stop idle animation while flight animation takes over */
+.airplane.flying {
+  animation: none;
+}
+
+.plane-part, .plane-trail {
+  transition: fill 0.8s ease, stroke 0.8s ease;
+}
+
+/* Spinning propeller */
+.propeller {
+  transform-origin: 183px 50px;
+  animation: spin 0.18s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* Invisible anchor used purely for math (rope start point) */
+.rope-anchor {
+  position: absolute;
+  left: 8%;
+  top: 50%;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+
+/* =====================================================
+   SPEECH BUBBLE
+===================================================== */
+.speech-bubble {
+  position: absolute;
+  top: -46px;
+  left: 50%;
+  transform: translateX(-50%) translateY(8px);
+  background: var(--heading-color);
+  color: var(--paper-color);
+  font-family: 'Trebuchet MS', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 8px 14px;
+  border-radius: 12px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 5;
+  /* Smooth fade + rise on hover */
+  transition: opacity 0.35s ease, transform 0.35s ease, background 0.8s ease, color 0.8s ease;
+}
+
+.speech-bubble .bubble-tail {
+  position: absolute;
+  bottom: -6px;
+  left: 50%;
+  transform: translateX(-50%) rotate(45deg);
+  width: 12px;
+  height: 12px;
+  background: var(--heading-color);
+  transition: background 0.8s ease;
+}
+
+/* Show bubble on hover (only when not currently flying) */
+.airplane-container:hover .speech-bubble {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.airplane-container.locked .speech-bubble {
+  opacity: 0 !important;
+  pointer-events: none;
+}
+
+/* =====================================================
+   DIARY TEXT
+===================================================== */
+.diary-text {
+  font-size: 1.08rem;
+  line-height: 39px; /* matches paper ruling */
+  color: var(--text-color);
+  transition: color 0.8s ease;
+}
+
+.diary-text p {
+  margin: 0;
+}
+
+/* Each letter span — base state for animation */
+.diary-text .char {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+/* Space characters need to preserve width */
+.diary-text .char.space {
+  white-space: pre;
+}
+
+.diary-footer {
+  margin-top: 18px;
+  text-align: center;
+}
+
+.hint-text {
+  font-size: 0.85rem;
+  color: var(--accent-color);
+  font-style: italic;
+  opacity: 0.85;
+  transition: color 0.8s ease, opacity 0.5s ease;
+}
+
+/* =====================================================
+   RESET BUTTON
+===================================================== */
+.reset-btn {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(40px);
+  background: var(--heading-color);
+  color: var(--paper-color);
+  border: none;
+  padding: 12px 26px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 8px 24px var(--paper-shadow);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 60;
+  transition: opacity 0.5s ease, transform 0.5s ease, background 0.8s ease, color 0.8s ease;
+}
+
+.reset-btn.visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateX(-50%) translateY(0);
+}
+
+.reset-btn:hover {
+  filter: brightness(1.1);
+  transform: translateX(-50%) translateY(-3px);
+}
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+@media (max-width: 600px) {
+  .diary-card {
+    padding: 28px 22px 28px;
+    border-radius: 14px;
+  }
+
+  .diary-title {
+    font-size: 1.5rem;
+  }
+
+  .diary-text {
+    font-size: 0.98rem;
+    line-height: 34px;
+  }
+
+  .diary-card {
+    background-size: 100% 34px;
+  }
+
+  .airplane-container {
+    width: 120px;
+    height: 60px;
+  }
+
+  .theme-switcher {
+    top: 12px;
+    right: 12px;
+    padding: 6px 10px;
+  }
+
+  .theme-label {
+    display: none; /* save space on small screens */
+  }
+}
