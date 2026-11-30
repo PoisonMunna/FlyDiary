@@ -1,5 +1,5 @@
 # ✈️ Dear Diary — Interactive Travel Diary
-
+ 
 A whimsical, animated travel diary web app where a clickable airplane flies off the screen and drags every letter of the diary text along with it — like a rope unraveling in the wind.
 
 ---
